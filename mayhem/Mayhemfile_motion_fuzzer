@@ -1,0 +1,12 @@
+project: savantenvs/webots
+target: motion_fuzzer
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/motion_fuzzer/testsuite
+
+cmds:
+  - cmd: /mayhem/mayhem/out/motion_fuzzer
+    libfuzzer: true
+    timeout: 5
+    # Shoot.motion seed is 16960 bytes, over Mayhem's default 8192-byte test-case cap
+    max_length: 65536

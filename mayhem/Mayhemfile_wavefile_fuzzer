@@ -1,0 +1,12 @@
+project: savantenvs/webots
+target: wavefile_fuzzer
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/wavefile_fuzzer/testsuite
+
+cmds:
+  - cmd: /mayhem/mayhem/out/wavefile_fuzzer
+    libfuzzer: true
+    timeout: 5
+    # linear_motor.wav seed is 13372 bytes, over Mayhem's default 8192-byte test-case cap
+    max_length: 65536
